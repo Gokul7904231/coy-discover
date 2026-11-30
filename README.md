@@ -2,6 +2,14 @@
 
 A mobile-first Discover tab with swipe gestures and mutual-only matching. Built as a take-home for Coy.
 
+![Demo: deck, drag LIKE stamp, match reveal, matches list](docs/demo.gif)
+
+> Not affiliated with Coy. This is an independent take-home exercise, not an official Coy product.
+
+## Design system provenance
+
+The tokens, type scale, buttons, tab bar and match reveal mirror Coy's production stylesheet (`app.getcoy.com`), supplied verbatim as the design brief for this exercise. Bricolage Grotesque is self-hosted through `next/font`. No Coy stylesheet, font file or other asset is hotlinked.
+
 ## Stack
 
 - Next.js App Router, JavaScript, React
@@ -52,4 +60,6 @@ Never reveal who liked the user unless it is mutual. `publicProfile()` is an all
 ## Notes
 
 - Persistence is a local JSON file, so this is not deployed to Vercel.
+- Requires Node 20.9.0 or newer (the Next 16.4.6 floor, set in `engines`).
+- Seed photos are vendored in `public/seed/` so the demo works offline. No external image host is called.
 - `data/db.json` is gitignored and regenerated from the seed on first run.

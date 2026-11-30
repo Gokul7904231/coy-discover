@@ -95,6 +95,8 @@ export default function Discover() {
     setSignal((s) => ({ dir, n: s.n + 1 }));
   }, []);
 
+  const closeMatch = useCallback(() => setMatchProfile(null), []);
+
   useEffect(() => {
     function onKey(e) {
       if (view !== "discover" || matchProfile) return;
@@ -128,18 +130,16 @@ export default function Discover() {
 
   return (
     <div className="discover">
-      <div className="seg" role="tablist" aria-label="Discover sections">
+      <div className="seg">
         <button
-          role="tab"
-          aria-selected={view === "discover"}
+          aria-pressed={view === "discover"}
           className={view === "discover" ? "on" : ""}
           onClick={() => setView("discover")}
         >
           Discover
         </button>
         <button
-          role="tab"
-          aria-selected={view === "matches"}
+          aria-pressed={view === "matches"}
           className={view === "matches" ? "on" : ""}
           onClick={() => setView("matches")}
         >
@@ -215,7 +215,7 @@ export default function Discover() {
 
       <MatchModal
         profile={matchProfile}
-        onClose={() => setMatchProfile(null)}
+        onClose={closeMatch}
         onViewMatches={() => {
           setMatchProfile(null);
           setView("matches");

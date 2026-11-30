@@ -18,10 +18,10 @@ export default function Page() {
       <nav className="tabbar">
         <div className="tabbar-in">
           <button className={`tab ${tab === "home" ? "on" : ""}`} onClick={() => setTab("home")}>
-            <span className="tab-ic">🏠</span>Home
+            <span className="tab-ic" aria-hidden>🏠</span>Home
           </button>
           <button className={`tab ${tab === "discover" ? "on" : ""}`} onClick={() => setTab("discover")}>
-            <span className="tab-ic">🔥</span>Discover
+            <span className="tab-ic" aria-hidden>🔥</span>Discover
           </button>
         </div>
       </nav>
