@@ -2,7 +2,7 @@
 
 A mobile-first Discover tab with swipe gestures and mutual-only matching. Built as a take-home for Coy.
 
-![Demo: deck, drag LIKE stamp, match reveal, matches list](docs/demo.gif)
+![Demo: pass a card, like Ananya, match reveal, matches tab, reload, match still there](docs/demo.gif)
 
 > Not affiliated with Coy. This is an independent take-home exercise, not an official Coy product.
 
