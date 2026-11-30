@@ -12,7 +12,7 @@ export default function Page() {
       </header>
 
       {tab === "home"
-        ? <div className="empty-card"><p className="muted">Home — Coy&apos;s existing experience lives here.</p></div>
+        ? <div className="empty-card"><p className="muted">Home isn&apos;t part of this demo.</p></div>
         : <Discover />}
 
       <nav className="tabbar">

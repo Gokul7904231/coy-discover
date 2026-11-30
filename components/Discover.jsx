@@ -171,7 +171,7 @@ export default function Discover() {
         )
       ) : loading ? (
         <div className="empty-card" role="status">
-          <p className="muted">Finding people near you…</p>
+          <p className="muted">Loading profiles…</p>
         </div>
       ) : loadError ? (
         <div className="empty-card">
