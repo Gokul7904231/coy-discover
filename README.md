@@ -1,45 +1,47 @@
 # Coy Discover
 
-A mobile-first Discover tab with swipe gestures and mutual-only matching. Built as a take-home for Coy.
+I built this as a take-home for Coy. It is a mobile-first Discover tab with swipe gestures. A match only appears when both people like each other.
 
-![Demo: pass a card, like Ananya, match reveal, matches tab, reload, match still there](docs/demo.gif)
+![Demo: one card is passed, Ananya is liked, the match screen opens, and Matches still lists her after a reload.](docs/demo.gif)
 
-> Not affiliated with Coy. This is an independent take-home exercise, not an official Coy product.
+Not affiliated with Coy. This is my own exercise, not an official product.
 
-## Design system provenance
+## Where the styling came from
 
-The tokens, type scale, buttons, tab bar and match reveal mirror Coy's production stylesheet (`app.getcoy.com`), supplied verbatim as the design brief for this exercise. Bricolage Grotesque is self-hosted through `next/font`. No Coy stylesheet, font file or other asset is hotlinked.
+I pulled the tokens, type scale, buttons, tab bar and match screen from the live stylesheet on `app.getcoy.com` and reused them. The font is Bricolage Grotesque, self-hosted through `next/font`. Nothing of theirs is hotlinked.
 
-## Stack
+## What is in it
 
-- Next.js App Router, JavaScript, React
-- framer-motion for drag and match animation
-- Plain CSS using Coy's supplied design tokens
-- Server-only JSON store at `data/db.json`
-- Pure logic in `.mjs` so `node --test` can import it directly
+- Next.js App Router with plain JavaScript and React.
+- framer-motion drives the drag and card animations.
+- CSS is hand-written against those tokens.
+- Profiles, swipes and matches live in `data/db.json` on the server.
+- The matching logic sits in plain `.mjs` files, so `node --test` can import it without a build.
 
-## Run
+## Run it
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000 at 390x844. The app starts on Discover.
+Open http://localhost:3000 at 390x844. It starts on Discover.
 
-## Test
+To check it:
 
 ```bash
 npm test
 npm run build
 ```
 
-## Demo flow
+There are 12 tests. They cover the matching rules, the serializer that decides what leaves the server, and parallel swipes on one profile.
 
-1. Swipe right on the first card (Aarav). No match, the deck advances.
-2. Swipe right on the second card (Ananya). The match reveal appears.
-3. Open Matches, or tap the count badge, to see the mutual match.
-4. Drag left or right to see the PASS and LIKE stamps. ArrowLeft and ArrowRight also work.
+## What the demo does
+
+1. Pass Aarav by dragging him left. No match.
+2. Like Ananya by dragging her right. The match screen opens because she liked you in the seed.
+3. Open Matches and she is listed.
+4. ArrowLeft and ArrowRight do the same as dragging.
 5. Reset demo data from the empty deck, or `curl -X POST localhost:3000/api/reset`.
 
 ## API
@@ -53,13 +55,13 @@ npm run build
 
 Swipe errors: `INVALID_JSON` and `INVALID_PROFILE_ID` (400), `INVALID_DECISION` (400), `UNKNOWN_PROFILE` (404), `ALREADY_SWIPED` (409).
 
-## Privacy invariant
+## What stays on the server
 
-Never reveal who liked the user unless it is mutual. `publicProfile()` is an allowlist over `PUBLIC_FIELDS`, and every response passes through it. `likesYou` never leaves the server. This is covered by `tests/privacy.test.mjs`.
+Each seeded profile has a `likesYou` flag. It never goes out. `publicProfile()` copies only the keys in `PUBLIC_FIELDS`, and every route maps through it, including the swipe reply. `tests/privacy.test.mjs` checks the payloads for the flag.
 
-## Notes
+## Things to know
 
-- Persistence is a local JSON file, so this is not deployed to Vercel.
-- Requires Node 20.9.0 or newer (the Next 16.4.6 floor, set in `engines`).
-- Seed photos are vendored in `public/seed/` so the demo works offline. No external image host is called.
-- `data/db.json` is gitignored and regenerated from the seed on first run.
+- Data is a local JSON file, so I did not deploy this to Vercel.
+- Node 20.9.0 or newer. That is the Next 16.4.6 floor, set in `engines`.
+- Seed photos are stored in `public/seed/` so the demo works offline. No external image host is called.
+- `data/db.json` is gitignored and rebuilt from the seed on first run.
