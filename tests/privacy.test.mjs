@@ -12,7 +12,7 @@ function leakCheck(payload) {
   }
 }
 
-test("11. no response payload reveals who liked the user", () => {
+test("no response payload reveals who liked the user", () => {
   const db = seed();
   const liker = db.profiles.find((p) => p.likesYou);
   const nonLiker = db.profiles.find((p) => !p.likesYou);

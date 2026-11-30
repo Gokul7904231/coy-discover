@@ -4,7 +4,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-test("12. 20 parallel swipes on one profile record one swipe and one match", async () => {
+test("parallel swipes on one profile record one swipe and one match", async () => {
   const file = path.join(os.tmpdir(), `coy-concurrency-${process.pid}-${Date.now()}.json`);
   process.env.COY_DB_FILE = file;
 

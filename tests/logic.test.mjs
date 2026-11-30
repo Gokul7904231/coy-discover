@@ -7,30 +7,30 @@ const fresh = () => seed();
 const liker = (db) => db.profiles.find((p) => p.likesYou);
 const nonLiker = (db) => db.profiles.find((p) => !p.likesYou);
 
-test("1. feed JSON contains no likesYou", () => {
+test("feed never exposes likesYou", () => {
   const json = JSON.stringify(buildFeed(fresh()));
   assert.equal(json.includes("likesYou"), false);
 });
 
-test("2. every public profile has exactly the 7 PUBLIC_FIELDS keys", () => {
+test("public profiles carry only the allowlisted keys", () => {
   for (const p of buildFeed(fresh())) {
     assert.deepEqual(Object.keys(p).sort(), ["age", "bio", "id", "interests", "location", "name", "photo"]);
   }
   assert.equal(PUBLIC_FIELDS.length, 7);
 });
 
-test("3. seed has at least 30 profiles", () => {
+test("the seed has at least 30 profiles", () => {
   assert.ok(fresh().profiles.length >= 30);
 });
 
-test("4. a swiped profile never reappears in the feed", () => {
+test("a swiped profile stays out of the feed", () => {
   const db = fresh();
   const id = db.profiles[0].id;
   applySwipe(db, id, "pass");
   assert.equal(buildFeed(db).some((p) => p.id === id), false);
 });
 
-test("5. like on a non-liker creates no match", () => {
+test("liking someone who did not like you creates no match", () => {
   const db = fresh();
   const id = nonLiker(db).id;
   const res = applySwipe(db, id, "like");
@@ -40,7 +40,7 @@ test("5. like on a non-liker creates no match", () => {
   assert.equal(db.matches.length, 0);
 });
 
-test("6. pass on a liker creates no match and is absent from listMatches", () => {
+test("passing on someone who liked you creates no match", () => {
   const db = fresh();
   const id = liker(db).id;
   const res = applySwipe(db, id, "pass");
@@ -48,7 +48,7 @@ test("6. pass on a liker creates no match and is absent from listMatches", () =>
   assert.equal(listMatches(db).length, 0);
 });
 
-test("7. mutual like creates exactly one match", () => {
+test("a mutual like creates one match", () => {
   const db = fresh();
   const id = liker(db).id;
   const res = applySwipe(db, id, "like");
@@ -58,7 +58,7 @@ test("7. mutual like creates exactly one match", () => {
   assert.equal(listMatches(db).length, 1);
 });
 
-test("8. second swipe on the same profile is rejected, still one match", () => {
+test("a second swipe on the same profile is rejected", () => {
   const db = fresh();
   const id = liker(db).id;
   applySwipe(db, id, "like");
@@ -67,7 +67,7 @@ test("8. second swipe on the same profile is rejected, still one match", () => {
   assert.equal(db.matches.length, 1);
 });
 
-test("9. invalid decision and unknown id are rejected", () => {
+test("invalid decisions and unknown ids are rejected", () => {
   const db = fresh();
   assert.equal(applySwipe(db, db.profiles[0].id, "maybe").error, "INVALID_DECISION");
   assert.equal(applySwipe(db, "nope", "like").error, "UNKNOWN_PROFILE");
@@ -75,7 +75,7 @@ test("9. invalid decision and unknown id are rejected", () => {
   assert.equal(Object.keys(db.swipes).length, 0);
 });
 
-test("10. full-deck run empties the feed and only mutual likes match", () => {
+test("a full deck run leaves only mutual likes matched", () => {
   const db = fresh();
   for (const p of db.profiles) applySwipe(db, p.id, "like");
 
